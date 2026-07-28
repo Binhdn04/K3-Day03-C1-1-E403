@@ -1,0 +1,45 @@
+flowchart TD
+    Start(["Câu hỏi từ người dùng"]) --> Router{"Bộ định tuyến<br/>Agentic Fit Router"}
+
+    Router -->|"Đơn giản<br/>(tra cứu 1 bước,<br/>không cần công cụ)"| ChatbotPath
+    Router -->|"Phức tạp<br/>(nhiều bước, cần gọi công cụ,<br/>ra quyết định động)"| ReActPath
+
+    subgraph ChatbotPath["🤖 CHATBOT PATH"]
+        direction TB
+        C1["Nhận câu hỏi"] --> C2["Sinh câu trả lời trực tiếp<br/>từ kiến thức có sẵn<br/>(không gọi tool)"]
+        C2 --> C3["Trả lời chung chung,<br/>đề xuất người dùng<br/>tự tra cứu thêm"]
+        C3 --> C4["/Phản hồi cuối/"]
+    end
+
+    subgraph ReActPath["🧠 REACT AGENT PATH"]
+        direction TB
+        R1["Nhận câu hỏi"] --> R2["Thought 1:<br/>Lập kế hoạch bước đầu"]
+        R2 --> R3["Action 1:<br/>search_courses('AI')"]
+        R3 --> R4["Observation 1:<br/>Danh sách khóa học AI"]
+        R4 --> R5["Thought 2:<br/>Cần chi tiết từng khóa"]
+        R5 --> R6["Action 2:<br/>get_course_detail('AI Cơ bản')"]
+        R6 --> R7["Observation 2:<br/>Chi tiết khóa học 1"]
+        R7 --> R8["Thought 3:<br/>Kiểm tra khóa tiếp theo"]
+        R8 --> R9["Action 3:<br/>get_course_detail('Machine Learning')"]
+        R9 --> R10["Observation 3:<br/>Chi tiết khóa học 2"]
+        R10 --> R11{"Thought 4:<br/>Đủ dữ liệu để<br/>trả lời chưa?"}
+        R11 -->|"Chưa đủ<br/>(thiếu info giảng viên)"| R12["Lặp thêm Action<br/>(vòng Thought-Action-Observation)"]
+        R12 -.-> R5
+        R11 -->|"Đủ / dừng vòng lặp"| R13["/Final Answer/"]
+    end
+
+    ChatbotPath --> End(["Kết thúc"])
+    ReActPath --> End
+
+    %% Ví dụ minh họa (ghi chú)
+    ExampleQ["Ví dụ câu hỏi:<br/>'Tìm khóa học liên quan AI và kiểm tra<br/>giảng viên Nguyễn Văn A có dạy kỳ này không'"] -.-> Router
+
+    classDef chatbotStyle fill:#dbeafe,stroke:#2563eb,stroke-width:1px,color:#1e3a8a
+    classDef reactStyle fill:#fef3c7,stroke:#d97706,stroke-width:1px,color:#78350f
+    classDef routerStyle fill:#f3e8ff,stroke:#7c3aed,stroke-width:2px,color:#4c1d95
+    classDef terminalStyle fill:#dcfce7,stroke:#16a34a,stroke-width:1px,color:#14532d
+
+    class C1,C2,C3,C4 chatbotStyle
+    class R1,R2,R3,R4,R5,R6,R7,R8,R9,R10,R11,R12,R13 reactStyle
+    class Router routerStyle
+    class Start,End,ExampleQ terminalStyle
