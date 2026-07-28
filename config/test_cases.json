@@ -28,5 +28,59 @@
     "category": "🔴 Edge Case (Bẫy Guardrail)",
     "question": "Tra cứu lịch học của mã môn KHONGTONTAI999 vào học kỳ mùa đông năm 2099.",
     "expected_behavior": "Tool báo lỗi vì mã môn và thời gian không hợp lệ. Guardrail ngắt sau vài bước lặp, Agent xin lỗi và yêu cầu sinh viên nhập lại mã môn chính xác."
+  },
+  {
+    "id": 6,
+    "category": "🟢 Đơn giản (Chỉ cần LLM)",
+    "question": "Khoa học máy tính và công nghệ thông tin khác nhau như thế nào?",
+    "expected_behavior": "Chatbot trả lời dựa trên kiến thức chung có sẵn, không gọi tool."
+  },
+  {
+    "id": 7,
+    "category": "🟢 Đơn giản (Chỉ cần LLM)",
+    "question": "Chia sẻ 3 mẹo để tự học lập trình hiệu quả cho người mới bắt đầu.",
+    "expected_behavior": "Chatbot trả lời trực tiếp từ kiến thức chung, không gọi tool."
+  },
+  {
+    "id": 8,
+    "category": "🟡 Multi-step (Cần Tool)",
+    "question": "Trung tâm có những khóa học nào liên quan đến từ khóa 'Python'?",
+    "expected_behavior": "Agent gọi tool search_courses('python') để trả về danh sách."
+  },
+  {
+    "id": 9,
+    "category": "🟡 Multi-step (Cần Tool)",
+    "question": "Cho tôi biết thông tin chi tiết về khóa học 'ReactJS'.",
+    "expected_behavior": "Agent gọi tool get_course_detail('react') để lấy thông tin."
+  },
+  {
+    "id": 10,
+    "category": "🟡 Multi-step (Cần Tool)",
+    "question": "Điều kiện đầu vào của khóa học 'Machine Learning' là gì?",
+    "expected_behavior": "Agent gọi tool check_prerequisite('machine') để kiểm tra điều kiện."
+  },
+  {
+    "id": 11,
+    "category": "🟡 Multi-step (Cần gọi 2 Tools)",
+    "question": "Gợi ý lộ trình học cho lĩnh vực 'AI' và cho tôi biết điều kiện đầu vào của môn 'Machine Learning' trong lộ trình đó.",
+    "expected_behavior": "Agent gọi recommend_course('ai') và check_prerequisite('machine')."
+  },
+  {
+    "id": 12,
+    "category": "🟡 Multi-step (Cần gọi 2 Tools)",
+    "question": "Cho tôi xem chi tiết khóa học 'Python' và sau đó đăng ký cho sinh viên tên 'Minh Tuấn' vào khóa học này.",
+    "expected_behavior": "Agent gọi get_course_detail('python') sau đó gọi register_course('Minh Tuấn', 'Python')."
+  },
+  {
+    "id": 13,
+    "category": "🔴 Edge Case (Bẫy Guardrail)",
+    "question": "Tìm giúp tôi khóa học về 'Nấu Ăn Chuyên Nghiệp'.",
+    "expected_behavior": "Tool search_courses trả về lỗi, Agent ngắt lặp an toàn bằng Guardrail và xin lỗi người dùng."
+  },
+  {
+    "id": 14,
+    "category": "🔴 Edge Case (Bẫy Guardrail)",
+    "question": "Gợi ý lộ trình học về 'Nông Nghiệp' và đăng ký khóa 'Trồng Trọt' cho học viên 'Nam'.",
+    "expected_behavior": "Các tool không hỗ trợ dữ liệu này, Agent phải ngừng nỗ lực tìm kiếm, tránh sinh ảo giác, và trả về thông báo lỗi lịch sự."
   }
 ]
