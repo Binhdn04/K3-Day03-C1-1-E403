@@ -2,6 +2,16 @@
 
 ---
 
+## Thành viên nhóm
+
+Bùi Duy Hải  - 2A202601878   
+Đoàn Nhật Bình  - 2A202602018  
+Phan Bá Khánh Linh  - 2A202601989 
+Lê Trung Hiếu  - 2A202601917    
+Nguyễn Minh Thu  - 2A202601631 
+
+---
+
 ### 💡 1. LỜI NÓI ĐẦU & NỀN TẢNG LÝ THUYẾT (4 CẤP ĐỘ AI HỘI THOẠI)
 
 Bài Lab giúp bạn hiểu rõ sự tiến hóa qua 4 cấp độ của hệ thống AI:
