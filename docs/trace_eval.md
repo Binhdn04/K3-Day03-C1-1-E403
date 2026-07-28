@@ -17,43 +17,54 @@
 
 ## 🔍 2. SO SÁNH PHẢN HỒI (TEST CASE #3)
 
-**Câu hỏi**: *"Cho tôi biết thông tin chi tiết về môn học Trí Tuệ Nhân Tạo (mã AI101) và môn này có yêu cầu môn tiên quyết nào không?"*
+**Câu hỏi**: *"Tìm các khóa học liên quan đến ai và kiểm tra xem giảng viên Nguyễn Văn A có dạy khóa nào trong kỳ này không."*
 
 ### 🤖 Chatbot Baseline:
-* **Phản hồi**: *"Môn học Trí Tuệ Nhân Tạo (AI101) thường là một môn học rất thú vị và quan trọng trong chương trình đào tạo ngành Công nghệ Thông tin hoặc Khoa học Dữ liệu. Môn học này thường tập trung vào việc cung cấp kiến thức cơ bản về các khái niệm và thuật toán trong trí tuệ nhân tạo, bao gồm học máy, học sâu, xử lý ngôn ngữ tự nhiên, và các ứng dụng phổ biến của trí tuệ nhân tạo. Về yêu cầu tiên quyết, thường thì môn này có thể yêu cầu sinh viên đã hoàn thành các môn học cơ bản như Toán rời rạc, Lập trình cơ bản, hoặc Cơ sở dữ liệu. Tuy nhiên, yêu cầu cụ thể có thể khác nhau giữa các trường, vì vậy tôi khuyên bạn nên kiểm tra thông tin chi tiết hoặc liên hệ với Phòng Đào Tạo của trường để xác minh thông tin chính xác nhé!"*
+* **Phản hồi**: *"Để tìm các khóa học liên quan đến trí tuệ nhân tạo (AI), bạn có thể tìm các môn học như:
+
+1. Nhập môn Trí tuệ nhân tạo
+2. Học máy (Machine Learning)
+3. Xử lý ngôn ngữ tự nhiên (Natural Language Processing)
+4. Thị giác máy tính (Computer Vision)
+5. Học sâu (Deep Learning)
+
+Về việc kiểm tra giảng viên Nguyễn Văn A có dạy khóa nào trong kỳ này hay không, bạn cần liên hệ trực tiếp với Phòng Đào Tạo hoặc tra cứu trên hệ thống quản lý học tập của trường để biết thông tin cụ thể về lịch dạy của giảng viên. Họ sẽ có thông tin chính xác và đầy đủ nhất cho bạn.
+"*
 * **Nhận xét**: An toàn nhưng không giải quyết được nhu cầu thực tế của người dùng.
-
-**Câu hỏi**: *"Sinh viên năm nhất ngành Công nghệ Thông tin thường sẽ học những môn cơ sở nào?"*
-
-* **Phản hồi**: *"Sinh viên năm nhất ngành Công nghệ Thông tin thường sẽ học những môn cơ sở như sau:
-
-1. **Nhập Môn Công Nghệ Thông Tin**: Giới thiệu về các khái niệm cơ bản, lịch sử phát triển và ứng dụng của CNTT.
-
-2. **Toán rời**: Cung cấp kiến thức về các cấu trúc toán học, giúp phát triển tư duy giải quyết vấn đề.
-
-3. **Lập trình C hoặc Python**: Học về lập trình cơ bản, cú pháp ngôn ngữ và các khái niệm lập trình.
-
-4. **Cấu trúc dữ liệu và giải thuật**: Giới thiệu về các kiểu dữ liệu và thuật toán cơ bản, từ đó nâng cao kỹ năng lập trình.
-
-5. **Hệ điều hành**: Kiến thức về các hệ điều hành phổ biến, nguyên lý hoạt động và quản lý tài nguyên hệ thống.
-
-6. **Cơ sở dữ liệu**: Giới thiệu về các hệ quản trị cơ sở dữ liệu, mô hình dữ liệu và SQL.
-
-Ngoài ra, sinh viên có thể tham gia các môn học tự chọn hoặc môn học giải trí để mở rộng kiến thức và kỹ năng mềm. Bạn có thể kiểm tra thêm thông tin chi tiết về chương trình học của trường mình để có cái nhìn tổng quan hơn!
-"*
-* **Nhận xét**: Trả lời chung chung, chưa tập trung vào nhu cầu thật của người dùng.
-
-**Câu hỏi**: *"Tra cứu lịch học của mã môn KHONGTONTAI999 vào học kỳ mùa đông năm 2099"*
-
-* **Phản hồi**: *"Xin lỗi, nhưng tôi không thể tra cứu lịch học cụ thể của mã môn đó. Tuy nhiên, bạn có thể liên hệ với Phòng Đào Tạo của trường để biết thông tin chi tiết về lịch học của môn KHONGTONTAI999 trong học kỳ mùa đông năm 2099. Họ sẽ cung cấp cho bạn những thông tin chính xác và đầy đủ nhất.
-"*
-* **Nhận xét**: Chat bot không bị ảo giác, tự bịa thông tin không có thật.
 
 
 ### 🧠 ReAct Agent:
-* **Thought 1**: Cần tra cứu thời tiết Hà Nội.
-* **Action 1**: `get_weather['Hà Nội']`
-* **Observation 1**: `Thời tiết Hà Nội: 28°C, Nắng nhẹ, Độ ẩm 65%.`
-* **Thought 2**: Đã có thông tin 28°C nắng nhẹ, đưa ra lời khuyên trang phục.
-* **Final Answer**: *"Thời tiết Hà Nội hôm nay 28°C, nắng nhẹ. Bạn nên mặc quần áo thoáng mát!"*
+* **Thought 1**: Tôi sẽ bắt đầu bằng cách tìm kiếm các khóa học liên quan đến "AI" và sau đó kiểm tra xem giảng viên Nguyễn Văn A có dạy khóa nào trong kỳ này không. 
+* **Action 1**: `search_courses("AI")`
+* **Observation 1**:
+| Khóa học | Thời lượng | Học phí |
+|----------|-----------:|---------:|
+| AI Cơ bản | 12 tuần | 4.500.000 VNĐ |
+| Machine Learning | 14 tuần | 5.000.000 VNĐ |
+
+---
+* **Thought 2**: Tôi đã tìm thấy một số khóa học liên quan đến "AI", bao gồm "AI Cơ bản" và "Machine Learning". Bây giờ, tôi sẽ kiểm tra xem giảng viên Nguyễn Văn A có dạy khóa nào trong kỳ này không.
+* **Action 2**: `get_course_detail("AI Cơ bản")`
+* **Observation 2**:
+| Thuộc tính | Giá trị |
+|------------|---------|
+| **Khóa học** | AI Cơ bản |
+| **Thời lượng** | 12 tuần |
+| **Học phí** | 4.500.000 VNĐ |
+| **Yêu cầu** | Biết Python cơ bản |
+
+---
+* **Thought 3**: Tôi đã có thông tin chi tiết về khóa học "AI Cơ bản". Bây giờ, tôi sẽ kiểm tra thông tin chi tiết cho khóa học thứ hai là "Machine Learning" để có thể xác định giảng viên Nguyễn Văn A có dạy trong kỳ này hay không. 
+* **Action 3**: `get_course_detail("Machine Learning")`
+* **Observation 3**:
+| Thuộc tính | Giá trị |
+|------------|---------|
+| **Khóa học** | Machine Learning |
+| **Thời lượng** | 14 tuần |
+| **Học phí** | 5.000.000 VNĐ |
+| **Yêu cầu** | Biết Python cơ bản và Toán học nâng cao |
+
+---
+* **Thought 4**: Tôi đã có thông tin về cả hai khóa học liên quan đến "AI". Tuy nhiên, tôi chưa biết giảng viên Nguyễn Văn A có dạy khóa nào trong kỳ này hay không. Tôi sẽ cần kiểm tra thông tin giảng viên hiện có cho cả hai khóa này để xác nhận. 
+* **Final Answer**: *"Tôi đã tìm thấy hai khóa học liên quan đến "AI": "AI Cơ bản" (12 tuần, học phí 4.500.000 VNĐ) và "Machine Learning" (14 tuần, học phí 5.000.000 VNĐ). Tuy nhiên, tôi không thể xác nhận giảng viên Nguyễn Văn A có dạy khóa nào trong kỳ này. Bạn có thể cung cấp thêm thông tin hoặc yêu cầu khác không?"*
 * **Nhận xét**: Hoàn thành xuất sắc nhiệm vụ nhờ sự kết hợp giữa suy luận và công cụ.
