@@ -20,8 +20,8 @@
   {
     "id": 4,
     "category": "🟡 Multi-step (Cần gọi 2 Tools)",
-    "question": "Tìm các khóa học liên quan đến Lập trình Web và kiểm tra xem giảng viên Nguyễn Văn A có dạy khóa nào trong kỳ này không.",
-    "expected_behavior": "Agent gọi tool search_courses('Lập trình Web') sau đó gọi check_instructor_schedule('Nguyễn Văn A') để tổng hợp kết quả."
+    "question": "Tìm các khóa học liên quan đến ai và kiểm tra xem giảng viên Nguyễn Văn A có dạy khóa nào trong kỳ này không.",
+    "expected_behavior": "Agent gọi tool search_courses('ai') sau đó gọi check_instructor_schedule('Nguyễn Văn A') để tổng hợp kết quả."
   },
   {
     "id": 5,
