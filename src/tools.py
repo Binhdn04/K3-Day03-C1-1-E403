@@ -1,49 +1,181 @@
 """
-🛠️ TOOL REGISTRY & SCHEMAS (Dành cho Role 2: Tool & Spec Engineer)
-Nơi khai báo tất cả các "món đồ nghề" mà ReAct Agent có thể gọi.
+🛠️ TOOL REGISTRY & SCHEMAS
+Role 2: Tool & Spec Engineer
+
+Nơi khai báo tất cả các công cụ (Tools)
+mà ReAct Agent có thể sử dụng.
 """
 
-def get_weather(location: str) -> str:
-    """
-    Tra cứu thời tiết hiện tại của một thành phố.
-    
-    Args:
-        location (str): Tên thành phố (Ví dụ: 'Hà Nội', 'TP.HCM', 'Đà Nẵng')
-        
-    Returns:
-        str: Thông tin thời tiết chi tiết
-    """
-    loc_lower = location.lower()
-    if "hà nội" in loc_lower or "ha noi" in loc_lower:
-        return "Thời tiết Hà Nội: 28°C, Nắng nhẹ, Độ ẩm 65%."
-    elif "hồ chí minh" in loc_lower or "tp.hcm" in loc_lower or "hcm" in loc_lower:
-        return "Thời tiết TP.HCM: 33°C, Nắng nóng, Có mây."
-    elif "đà nẵng" in loc_lower or "da nang" in loc_lower:
-        return "Thời tiết Đà Nẵng: 30°C, Gió nhẹ, Mát mẻ."
-    else:
-        return f"LỖI: Không tìm thấy dữ liệu thời tiết cho địa điểm '{location}'."
+# ==========================
+# TOOL 1: Tìm khóa học
+# ==========================
 
+def search_courses(keyword: str) -> str:
+    """
+    Tìm khóa học theo từ khóa.
 
-def search_flights(origin: str, destination: str) -> str:
-    """
-    Tra cứu chuyến bay giữa hai địa điểm.
-    
     Args:
-        origin (str): Nơi đi (Ví dụ: 'TP.HCM')
-        destination (str): Nơi đến (Ví dụ: 'Hà Nội')
-        
+        keyword (str): Ví dụ "AI", "Python"
+
     Returns:
-        str: Danh sách chuyến bay khả dụng và giá vé
+        str: Danh sách khóa học phù hợp.
     """
+
+    courses = {
+        "python": [
+            "Python Cơ bản - 10 tuần - 3.000.000 VNĐ",
+            "Python Nâng cao - 8 tuần - 3.500.000 VNĐ"
+        ],
+        "ai": [
+            "AI Cơ bản - 12 tuần - 4.500.000 VNĐ",
+            "Machine Learning - 14 tuần - 5.000.000 VNĐ"
+        ],
+        "web": [
+            "HTML/CSS Cơ bản - 6 tuần - 2.000.000 VNĐ",
+            "ReactJS - 10 tuần - 4.000.000 VNĐ"
+        ]
+    }
+
+    keyword = keyword.lower()
+
+    if keyword in courses:
+        return "\n".join(courses[keyword])
+
+    return f"Không tìm thấy khóa học liên quan đến '{keyword}'."
+
+# ==========================
+# TOOL 2: Xem chi tiết khóa học
+# ==========================
+
+def get_course_detail(course_name: str) -> str:
+    """
+    Xem thông tin chi tiết của một khóa học.
+
+    Args:
+        course_name (str): Tên khóa học.
+
+    Returns:
+        str: Thông tin chi tiết khóa học.
+    """
+
+    course_name = course_name.lower()
+
+    if "python" in course_name:
+        return (
+            "📘 Python Cơ bản\n"
+            "- Thời lượng: 10 tuần\n"
+            "- Học phí: 3.000.000 VNĐ\n"
+            "- Lịch học: T2 - T4 - T6\n"
+            "- Giảng viên: Nguyễn Văn A"
+        )
+
+    if "ai" in course_name:
+        return (
+            "🤖 AI Cơ bản\n"
+            "- Thời lượng: 12 tuần\n"
+            "- Học phí: 4.500.000 VNĐ\n"
+            "- Yêu cầu: Biết Python cơ bản"
+        )
+
+    if "react" in course_name:
+        return (
+            "⚛️ ReactJS\n"
+            "- Thời lượng: 10 tuần\n"
+            "- Học phí: 4.000.000 VNĐ"
+        )
+
+    return "Không có thông tin khóa học."
+
+# ==========================
+# TOOL 3: Gợi ý khóa học
+# ==========================
+
+def recommend_course(interest: str) -> str:
+    """
+    Gợi ý lộ trình học theo sở thích.
+
+    Args:
+        interest (str): Lĩnh vực quan tâm.
+
+    Returns:
+        str: Lộ trình đề xuất.
+    """
+
+    interest = interest.lower()
+
+    if "ai" in interest:
+        return (
+            "Lộ trình AI đề xuất:\n"
+            "1. Python Cơ bản\n"
+            "2. AI Cơ bản\n"
+            "3. Machine Learning"
+        )
+
+    if "web" in interest:
+        return (
+            "Lộ trình Web đề xuất:\n"
+            "1. HTML/CSS\n"
+            "2. JavaScript\n"
+            "3. ReactJS"
+        )
+
+    return "Chưa có lộ trình phù hợp."
+
+# ==========================
+# TOOL 4: Điều kiện đầu vào
+# ==========================
+
+def check_prerequisite(course_name: str) -> str:
+    """
+    Kiểm tra điều kiện đầu vào của khóa học.
+
+    Args:
+        course_name (str): Tên khóa học.
+
+    Returns:
+        str: Điều kiện đầu vào.
+    """
+
+    course_name = course_name.lower()
+
+    if "machine" in course_name:
+        return "Yêu cầu: Hoàn thành Python Cơ bản và AI Cơ bản."
+
+    if "ai" in course_name:
+        return "Yêu cầu: Biết lập trình Python cơ bản."
+
+    return "Khóa học này không yêu cầu điều kiện đầu vào."
+
+# ==========================
+# TOOL 5: Đăng ký khóa học
+# ==========================
+
+def register_course(student: str, course: str) -> str:
+    """
+    Đăng ký khóa học.
+
+    Args:
+        student (str): Tên sinh viên.
+        course (str): Tên khóa học.
+
+    Returns:
+        str: Kết quả đăng ký.
+    """
+
     return (
-        f"Chuyến bay từ {origin} -> {destination} ngày mai:\n"
-        f"1. VN123 (08:00) - Giá: 1,500,000 VNĐ (Còn vé)\n"
-        f"2. VJ456 (14:30) - Giá: 1,200,000 VNĐ (Còn vé)"
+        "✅ Đăng ký thành công!\n"
+        f"Sinh viên: {student}\n"
+        f"Khóa học: {course}"
     )
 
+# ==========================
+# Tool Registry
+# ==========================
 
-# Danh sách các tool được đăng ký để Agent sử dụng
 AVAILABLE_TOOLS = {
-    "get_weather": get_weather,
-    "search_flights": search_flights,
+    "search_courses": search_courses,
+    "get_course_detail": get_course_detail,
+    "recommend_course": recommend_course,
+    "check_prerequisite": check_prerequisite,
+    "register_course": register_course,
 }
